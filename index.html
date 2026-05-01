@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>美股市值前十大公司 · 2026年5月</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --card: #161b22;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --green: #3fb950;
+    --gold: #d2991d;
+    --red: #f85149;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 40px 20px 60px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+
+  header p {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .rankings {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .stock-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    transition: border-color 0.2s;
+  }
+
+  .stock-card:hover {
+    border-color: var(--accent);
+  }
+
+  .rank-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .rank-1 { background: #5a3e00; color: #ffc107; }
+  .rank-2 { background: #3a3a4a; color: #c0c0c0; }
+  .rank-3 { background: #3a2a1a; color: #cd7f32; }
+  .rank-other { background: #1c2128; color: var(--muted); }
+
+  .stock-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .stock-name {
+    font-size: 17px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .ticker {
+    font-size: 12px;
+    color: var(--muted);
+    background: #1c2128;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+
+  .stock-desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .market-cap {
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .cap-value {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+
+  .cap-label {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  section.sources {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  section.sources h2 {
+    font-size: 16px;
+    margin-bottom: 16px;
+    color: var(--muted);
+  }
+
+  section.sources ol {
+    padding-left: 20px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 2;
+  }
+
+  section.sources a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  section.sources a:hover {
+    text-decoration: underline;
+  }
+
+  .disclaimer {
+    margin-top: 32px;
+    font-size: 12px;
+    color: var(--muted);
+    opacity: 0.7;
+  }
+
+  footer {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    opacity: 0.5;
+  }
+
+  @media (max-width: 600px) {
+    .stock-card {
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .market-cap {
+      width: 100%;
+      text-align: left;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>美股市值前十大公司</h1>
+  <p>截至 2026 年 5 月 1 日 · 数据综合多家金融平台</p>
+</header>
+
+<div class="rankings">
+
+  <div class="stock-card">
+    <div class="rank-badge rank-1">1</div>
+    <div class="stock-info">
+      <div class="stock-name">NVIDIA <span class="ticker">NVDA</span></div>
+      <div class="stock-desc">GPU 与 AI 计算平台领导者，驱动全球超大规模数据中心训练与推理。加速布局软件与服务生态。</div>
+    </div>
+    <div class="market-cap">
+      <div class="cap-value">$5.18T</div>
+      <div class="cap-label">万亿美元</div>
+    </div>
+  </div>
+
+  <div class="stock-card">
+    <div class="rank-badge rank-2">2</div>
+    <div class="stock-info">
+      <div class="stock-name">Alphabet <span class="ticker">GOOGL</span></div>
+      <div class="stock-desc">Google 母公司，旗下含搜索、YouTube、Android 与 Google Cloud，全线整合 AI 能力。</div>
+    </div>
+    <div class="market-cap">
+      <div class="cap-value">$4.23T</div>
+      <div class="cap-label">万亿美元</div>
+    </div>
+  </div>
+
+  <div class="stock-card">
+    <div class="rank-badge rank-3">3</div>
+    <div class="stock-info">
+      <div class="stock-name">Apple <span class="ticker">AAPL</span></div>
+      <div class="stock-desc">消费电子与软件生态巨头，iPhone/Mac/Wearables 构成庞大生态系统，AI 战略加速追赶。</div>
+    </div>
+    <div class="market-cap">
+      <div class="cap-value">$3.97T</div>
+      <div class="cap-label">万亿美元</div>
+    </div>
+  </div>
+
+  <div class="stock-card">
+    <div class="rank-badge rank-other">4</div>
+    <div class="stock-info">
+      <div class="stock-name">Microsoft <span class="ticker">MSFT</span></div>
+      <div class="stock-desc">企业软件与云服务巨头，Azure + Office 365 + AI Copilot 全栈布局，企业端基本盘稳固。</div>
+    </div>
+    <div class="market-cap">
+      <div class="cap-value">$3.19T</div>
+      <div class="cap-label">万亿美元</div>
+    </div>
+  </div>
+
+  <div class="stock-card">
+    <div class="rank-badge rank-other">5</div>
+    <div class="stock-info">
+      <div class="stock-name">Amazon <span class="ticker">AMZN</span></div>
+      <div class="stock-desc">全球最大电商与云服务商，AWS 持续贡献最大利润，电商与数字广告同步增长。</div>
+    </div>
+    <div class="market-cap">
+      <div class="cap-value">$2.79T</div>
+      <div class="cap-label">万亿美元</div>
+    </div>
+  </div>
+
+  <div class="stock-card">
+    <div class="rank-badge rank-other">6</div>
+    <div class="stock-info">
+      <div class="stock-name">Broadcom <span class="ticker">AVGO</span></div>
+      <div class="stock-desc">半导体与基础设施软件供应商，定制 AI 芯片与数据中心网络解决方案推动市值快速攀升。</div>
+    </div>
+    <div class="market-cap">
+      <div class="cap-value">$1.93T</div>
+      <div class="cap-label">万亿美元</div>
+    </div>
+  </div>
+
+  <div class="stock-card">
+    <div class="rank-badge rank-other">7</div>
+    <div class="stock-info">
+      <div class="stock-name">Meta Platforms <span class="ticker">META</span></div>
+      <div class="stock-desc">Facebook/Instagram/WhatsApp 母公司，社交广告核心引擎，大力投入开源 AI 模型与元宇宙。</div>
+    </div>
+    <div class="market-cap">
+      <div class="cap-value">$1.75T</div>
+      <div class="cap-label">万亿美元</div>
+    </div>
+  </div>
+
+  <div class="stock-card">
+    <div class="rank-badge rank-other">8</div>
+    <div class="stock-info">
+      <div class="stock-name">Tesla <span class="ticker">TSLA</span></div>
+      <div class="stock-desc">电动汽车与清洁能源领导者，自动驾驶技术与能源存储构成第二增长曲线。</div>
+    </div>
+    <div class="market-cap">
+      <div class="cap-value">$1.50T</div>
+      <div class="cap-label">万亿美元</div>
+    </div>
+  </div>
+
+  <div class="stock-card">
+    <div class="rank-badge rank-other">9</div>
+    <div class="stock-info">
+      <div class="stock-name">Berkshire Hathaway <span class="ticker">BRK-B</span></div>
+      <div class="stock-desc">巴菲特旗下多元投资集团，横跨保险、能源、铁路、消费领域，首个突破万亿的非科技公司。</div>
+    </div>
+    <div class="market-cap">
+      <div class="cap-value">$1.02T</div>
+      <div class="cap-label">万亿美元</div>
+    </div>
+  </div>
+
+  <div class="stock-card">
+    <div class="rank-badge rank-other">10</div>
+    <div class="stock-info">
+      <div class="stock-name">Walmart <span class="ticker">WMT</span></div>
+      <div class="stock-desc">全球最大零售商，线下超级中心 + 快速增长的电商业务，首次跻身全美前十。</div>
+    </div>
+    <div class="market-cap">
+      <div class="cap-value">$1.02T</div>
+      <div class="cap-label">万亿美元</div>
+    </div>
+  </div>
+
+</div>
+
+<section class="sources">
+  <h2>数据来源</h2>
+  <ol>
+    <li>
+      <strong>hmarkets.com</strong> — Largest Companies by Market Cap (May 2026)<br>
+      <a href="https://hmarkets.com">hmarkets.com</a>
+    </li>
+    <li>
+      <strong>FinanceCharts.com</strong> — Top 10 Largest Companies by Market Capitalization<br>
+      <a href="https://financecharts.com">financecharts.com</a>
+    </li>
+    <li>
+      <strong>EBC Financial Group</strong> — 全球最大上市公司市值排名<br>
+      <a href="https://ebc.com">ebc.com</a>
+    </li>
+    <li>
+      <strong>Motley Fool</strong> — Largest Companies in the World by Market Cap<br>
+      <a href="https://fool.com">fool.com</a>
+    </li>
+    <li>
+      <strong>StockTitan.net</strong> — US Market Cap Rankings<br>
+      <a href="https://stocktitan.net">stocktitan.net</a>
+    </li>
+  </ol>
+</section>
+
+<p class="disclaimer">
+  ⚠️ 免责声明：市值随股市实时波动，不同数据源口径可能略有差异。本页面仅为信息展示，不构成任何投资建议。投资有风险，入市须谨慎。
+</p>
+
+<footer>
+  生成于 2026-05-01 · 数据综合多家金融平台交叉验证
+</footer>
+
+</body>
+</html>
